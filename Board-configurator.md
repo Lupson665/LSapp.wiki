@@ -1,0 +1,47 @@
+# Board configurator
+
+Here you tell LSapp what is connected to each pin. The setup is saved **on the board itself**, so the board keeps it when you move it to another computer.
+
+Open it from the tray icon → **Board configurator...**, or click the *"New board"* message after flashing.
+
+## Basic workflow
+
+1. Choose the board's **Port** and click **Read board**. LSapp shows the board type, the firmware version and the elements already on the board.
+2. **ID:** a short name for the board (A–Z, 0–9, `_`), e.g. `OVERHEAD_LEFT`. LSapp shows each board as its own tab with this name.
+3. Add elements with **+ New element** at the end of the list, and choose their pins. Pins that are already used are not offered again.
+4. Click **Write to board**.
+
+The order of the elements matters: buttons and lamps are numbered in this order (the first 74HC595 chain = lamps 1–8 per chip, the next chain continues after it).
+
+**Read more…** next to the element list explains each element with wiring tips.
+
+## Elements
+
+| Element | What it is | Pins / settings |
+|---|---|---|
+| Button(s) | Push buttons and on/off switches (contact to GND) | One or more pins, e.g. `2 3 4` or `2-10` |
+| Rotary switch (resistor ladder) | Multi-position switch on one analog pin | Analog pin, positions (2–12) |
+| Rotary encoder | Turn left/right | Pin A, Pin B, steps per click |
+| Potentiometer | Knobs, levers, axes | Analog pin |
+| 74HC165 chain | 8 inputs per chip | Data (QH / Q7 / SER_OUT), Clock (CP / CLK), Load (PL / SH/LD), chips (1–8) |
+| 74HC4067 – 16 buttons | Multiplexer for buttons | S0–S3 (can be shared by several multiplexers), SIG |
+| 74HC4067 – 16 potentiometers | Multiplexer for potentiometers | S0–S3, SIG (analog) |
+| 74HC595 chain | 8 lamps per chip | Data (DS / SER / SER_IN), Clock (SHCP / SRCLK / Clock), Latch (STCP / RCLK / L_Clock), OE (/OE: PWM pin for brightness, or –), chips (1–8) |
+| LED on a pin | One lamp | Pin |
+| Backlight (PWM) | Panel backlight with dimming | PWM pin |
+| OLED display 128x64 (I2C) | Small display for values | Address 0x3C/0x3D, driver SSD1306 (also SSD1315) or SH1106, rotation, unit, TCA9548A channel |
+| 7-segment MAX7219 | 8-digit displays (radios, numbers) | DIN, CLK, CS, modules in the chain, digits per module |
+| 7-segment TM1637 | 4-digit display | CLK, DIO |
+| Servo | Needles and flags (SG90, MG996R…) | Signal pin |
+| Stepper 28BYJ-48 + ULN2003 | Small stepper motor | IN1–IN4, optional home sensor |
+| Stepper driver STEP/DIR | A4988, DRV8825, TB6600 | STEP, DIR, optional ENABLE and home sensor |
+| PCF8575 expander (I2C) | 16 extra pins | Address, role of each pin: button, encoder pin, lamp or none |
+
+**Two OLEDs with the same address** (both 0x3C): connect them through a **TCA9548A** I2C multiplexer and give each one its own TCA channel.
+
+**ON-OFF-ON switches and rotary switches with one pin per position** are added as normal buttons. In the main window, Ctrl+click the buttons, then right-click → **Pair as ON-OFF-ON switch** or **Group as rotary switch**.
+
+## Files
+
+- **Save board to file… / Load board from file…** – keep a copy of the board setup (`.lsboard`), or copy it to another board of the same type.
+- **Import MobiFlight board (.mfmc)…** – see [[MobiFlight import]].
