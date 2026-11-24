@@ -6,6 +6,20 @@
 - Close other programs that may hold the port (Arduino IDE, MobiFlight).
 - Nano / Mega clones: install the **CH340** driver if Windows shows an unknown device.
 
+## The board has a COM port but sends nothing
+
+If the board worked before: unplug its USB cable **and** its power supply, wait a few seconds and connect it again. LSapp shows this hint in the board configurator too.
+
+## WeAct RA4M1: no COM port at all
+
+A new WeAct RA4M1 has no Arduino bootloader yet. Install it once from LSapp – see [[Flashing the firmware]] → *New WeAct RA4M1 board*.
+
+"The board does not answer" during **Install bootloader…**: put the board into BOOT mode again (hold BOOT, press RESET, release BOOT) and close other programs that use the port (e.g. Renesas Flash Programmer).
+
+## "UNO R4 Minima DFU" with a yellow warning sign in Device Manager
+
+The USB driver for the upload mode is missing. Flash the board from LSapp and allow the driver installation when Windows asks.
+
 ## "No answer to @INFO" / "@CLEAR -> no answer" (Mega 2560 clones)
 
 Fixed in 0.000.7 – update LSapp. LSapp now waits until the clone has really started before sending commands.
