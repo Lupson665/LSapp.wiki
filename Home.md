@@ -18,6 +18,8 @@ Your board (LSboard firmware) ──USB── LSapp (Windows) ──── LSapp
 
 ## Start here
 
+New to LSapp? After installing, the **Getting started** guide in LSapp (Help ▾ → Getting started…) leads you through the first board step by step.
+
 1. [[Installation]]
 2. [[Supported boards]]
 3. [[Flashing the firmware]]
