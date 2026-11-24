@@ -13,7 +13,21 @@ Open it from the tray icon → **Board configurator...**, or click the *"New boa
 
 The order of the elements matters: buttons and lamps are numbered in this order (the first 74HC595 chain = lamps 1–8 per chip, the next chain continues after it).
 
-**Read more…** next to the element list explains each element with wiring tips.
+**Read more…** next to the element list explains each element with wiring tips and pictures.
+
+## Board drawing
+
+On the right, LSapp draws the board as you see it from the top (the side with the chip). Pins are named like on the board.
+
+| Colour | Meaning |
+|---|---|
+| Green | Pin of the element you are editing |
+| Blue | Used by another element (hover for which one) |
+| Grey | Free |
+| Red | Not available (e.g. D0/D1 on Nano and Mega – USB) |
+| Dark square | Power, GND and similar |
+
+**Click a pin** on the drawing to put it into the pin field you used last; the next click fills the next field (Pin A → Pin B).
 
 ## Elements
 
