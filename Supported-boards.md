@@ -11,8 +11,8 @@ All boards run the same **LSboard** firmware. Pick the board in **Flash LSboard 
 | Mega 2560 / Mega 2560 Pro Mini | ATmega2560 | Most pins; clones with a CH340 USB chip are supported |
 | Raspberry Pi Pico (RP2040) | RP2040 | |
 | Raspberry Pi Pico 2 (RP2350) | RP2350 | |
-| WeAct RA4M1 (all pins, P100...) | Renesas RA4M1 | *Coming in 0.000.8* – all pins usable, names like on the board (P100, P101…) |
-| Arduino UNO R4 Minima (RA4M1) | Renesas RA4M1 | *Coming in 0.000.8* |
+| WeAct RA4M1 (all pins, P100...) | Renesas RA4M1 | All pins usable, names like on the board (P100, P101…). A new board needs the bootloader once – see [[Flashing the firmware]] |
+| Arduino UNO R4 Minima (RA4M1) | Renesas RA4M1 | |
 
 ## Limits per board
 
@@ -28,3 +28,4 @@ Today every board can have up to **64 inputs** (buttons, switch positions) and *
 
 - Nano / Mega clones with a **CH340** USB chip need the CH340 driver (Windows 10/11 usually installs it automatically).
 - Pro Micro, Leonardo and Pico need no extra driver.
+- **WeAct RA4M1 / UNO R4 Minima:** the first time you flash one, LSapp installs the Arduino USB driver for the upload mode. Windows asks for permission once – click **Yes**.
