@@ -27,3 +27,22 @@ When a new board appears, LSapp announces it (*"New board ... on COMx"*). Click 
 - **Close other programs using the port** (Arduino IDE serial monitor, MobiFlight) before flashing.
 - **Joystick axes and the portless mode are chosen when flashing.** Changing them later means flashing again.
 - **Pro Micro:** if flashing fails because the port disappears, press RESET twice quickly and click Compile & flash again.
+
+## WeAct RA4M1 and UNO R4 Minima
+
+- **Port:** not needed. LSapp finds a running RA4M1 board by itself and flashes it over USB.
+- **Driver:** the first time, LSapp installs the Arduino USB driver for the upload mode. Windows asks for permission – click **Yes**.
+- If the board is not found: press **RESET twice quickly** (the board waits for the upload) and click **Compile & flash** again.
+
+### New WeAct RA4M1 board: install the bootloader first (once)
+
+A new WeAct RA4M1 comes **without the Arduino bootloader** – when you plug it in, Windows shows no COM port. LSapp installs the bootloader itself; no other program is needed.
+
+1. Connect the board with a USB cable.
+2. **Board:** *WeAct RA4M1 (all pins, P100...)*. Click **Install bootloader…** (next to Compile & flash).
+3. On the board: **hold BOOT, press and release RESET, release BOOT.** Click **OK**.
+4. LSapp waits up to 60 seconds for the board, then erases, writes and checks the bootloader (a few seconds).
+5. When it says *"Bootloader installed"*, press **RESET** on the board. Windows now shows it as *"UNO R4 Minima DFU"*.
+6. Click **Compile & flash** to put LSboard on it.
+
+Do this only once per board – or again if a board stops accepting firmware. It erases the program on the board; the board setup has to be written again in the [[Board configurator]].
