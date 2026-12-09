@@ -32,7 +32,7 @@ Fixed in 0.000.7 – update LSapp. LSapp now waits until the clone has really st
 
 ## "LSapp WASM module not found"
 
-The module is missing from the Community folder, or MSFS was running when it was installed. Install it again (re-run the installer with the WASM task ticked) and restart MSFS.
+The module is missing from the Community folder, or MSFS was running when it was installed. Install it again (re-run the installer with the WASM task ticked) and restart MSFS. Every LSapp version needs its module version (LSapp 0.000.9: module v7) – the installer of that version brings it. Close MSFS before updating.
 
 ## A lamp or button reacts in the wrong aircraft
 
