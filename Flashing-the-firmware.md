@@ -24,6 +24,7 @@ When a new board appears, LSapp announces it (*"New board ... on COMx"*). Click 
 
 ## Good to know
 
+- **LSapp 0.000.9 comes with LSboard firmware v10.** Boards with older firmware keep working. Flash them again to get 256 buttons / lamps (Mega, WeAct RA4M1, UNO R4, Pico), encoders read in the background, the mixed 74HC4067 (v9+) and the DM13A / MBI5026 element (v10).
 - **Close other programs using the port** (Arduino IDE serial monitor, MobiFlight) before flashing.
 - **Joystick axes and the portless mode are chosen when flashing.** Changing them later means flashing again.
 - **Pro Micro:** if flashing fails because the port disappears, press RESET twice quickly and click Compile & flash again.
