@@ -16,7 +16,13 @@ All boards run the same **LSboard** firmware. Pick the board in **Flash LSboard 
 
 ## Limits per board
 
-Today every board can have up to **64 inputs** (buttons, switch positions) and **64 lamps**. Larger limits for Mega, WeAct RA4M1 and Pico are planned.
+| Board | Inputs (buttons, switch positions) | Lamps | Chips in one 74HC165 / 74HC595 chain | Encoders |
+|---|---|---|---|---|
+| Nano, Uno | 64 | 64 | 8 | 8 |
+| Pro Micro / Leonardo | 64 | 64 | 8 | 12 |
+| Mega 2560, WeAct RA4M1, UNO R4 Minima, Pico, Pico 2 | 256 | 256 | 32 | 16 |
+
+LSapp uses up to 8 potentiometers per board. The larger limits need LSapp 0.000.9 and LSboard firmware v9 or newer (0.000.9 brings v10) – flash the board again after updating.
 
 ## Which board should I use?
 
